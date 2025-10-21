@@ -225,6 +225,7 @@ const LevelDisplay = ({ level, isVisible }) => {
 const EndScreenOverlay = ({ score, level, user, isGameOver }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const [imageError, setImageError] = React.useState(false);
   const scaleIn = spring({
     frame,
     fps,
@@ -238,40 +239,54 @@ const EndScreenOverlay = ({ score, level, user, isGameOver }) => {
   const finalLevelText = `Level: ${level}`;
   return /* @__PURE__ */ jsxDEV(AbsoluteFill, { style: { padding: "20px", fontFamily: "Arial, sans-serif", color: "white", opacity }, children: [
     user && /* @__PURE__ */ jsxDEV("div", { style: { position: "absolute", top: "20px", left: "20px", display: "flex", alignItems: "center", gap: "10px", transform: `scale(${scaleIn})` }, children: [
-      /* @__PURE__ */ jsxDEV(Img, { src: user.avatar_url, style: { width: "50px", height: "50px", borderRadius: "50%" } }, void 0, false, {
+      !imageError ? /* @__PURE__ */ jsxDEV(
+        Img,
+        {
+          src: user.avatar_url,
+          style: { width: "50px", height: "50px", borderRadius: "50%" },
+          onError: () => setImageError(true)
+        },
+        void 0,
+        false,
+        {
+          fileName: "<stdin>",
+          lineNumber: 179,
+          columnNumber: 25
+        }
+      ) : /* @__PURE__ */ jsxDEV("div", { style: { width: "50px", height: "50px", borderRadius: "50%", backgroundColor: "#4a4a6a", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "24px", fontWeight: "bold" }, children: user.username.charAt(0).toUpperCase() }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 177,
-        columnNumber: 21
+        lineNumber: 185,
+        columnNumber: 25
       }),
       /* @__PURE__ */ jsxDEV("span", { style: { fontSize: "24px", fontWeight: "bold", textShadow: "2px 2px 4px #000" }, children: user.username }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 178,
+        lineNumber: 189,
         columnNumber: 21
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 176,
+      lineNumber: 177,
       columnNumber: 18
     }),
     /* @__PURE__ */ jsxDEV("div", { style: { position: "absolute", top: "30px", right: "20px", fontSize: "24px", fontWeight: "bold", textShadow: "2px 2px 4px #000", transform: `scale(${scaleIn})`, textAlign: "right" }, children: [
       /* @__PURE__ */ jsxDEV("div", { children: finalScoreText }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 185,
+        lineNumber: 196,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("div", { children: finalLevelText }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 186,
+        lineNumber: 197,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 184,
+      lineNumber: 195,
       columnNumber: 13
     })
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 173,
+    lineNumber: 174,
     columnNumber: 9
   });
 };
@@ -282,7 +297,7 @@ const ReplayComposition = ({ replayData }) => {
   if (!replayData || !replayData.frames || replayData.frames.length < 2) {
     return /* @__PURE__ */ jsxDEV(AbsoluteFill, { style: { backgroundColor: "#1a1a2e", color: "white", justifyContent: "center", alignItems: "center" }, children: "Loading replay..." }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 198,
+      lineNumber: 209,
       columnNumber: 16
     });
   }
@@ -312,46 +327,46 @@ const ReplayComposition = ({ replayData }) => {
       score
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 234,
+      lineNumber: 245,
       columnNumber: 21
     }) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 233,
+      lineNumber: 244,
       columnNumber: 17
     }),
     /* @__PURE__ */ jsxDEV(AbsoluteFill, { style: { justifyContent: "center", alignItems: "center" }, children: [
       /* @__PURE__ */ jsxDEV(LevelDisplay, { level, isVisible: !showEndScreen || isDuringEndScreen }, `level-${level}`, false, {
         fileName: "<stdin>",
-        lineNumber: 242,
+        lineNumber: 253,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("div", { style: { width: "90%", height: "auto", aspectRatio: "1 / 1" }, children: /* @__PURE__ */ jsxDEV(GameCanvas, { frameData: currentFrameData, config, audioSrc: MUSIC_SRC, frame, fps }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 244,
+        lineNumber: 255,
         columnNumber: 21
       }) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 243,
+        lineNumber: 254,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 241,
+      lineNumber: 252,
       columnNumber: 13
     }),
     showEndScreen && /* @__PURE__ */ jsxDEV(EndScreenOverlay, { score, level, user: currentUser, isGameOver }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 249,
+      lineNumber: 260,
       columnNumber: 32
     }),
     /* @__PURE__ */ jsxDEV(Audio, { src: MUSIC_SRC, volume: 0.3 }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 252,
+      lineNumber: 263,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV(Audio, { src: "/start_sound.mp3", volume: 0.5 }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 253,
+      lineNumber: 264,
       columnNumber: 13
     }),
     successFrames.map((f, i) => {
@@ -359,11 +374,11 @@ const ReplayComposition = ({ replayData }) => {
       if (frameForAudio < gameEndFrame) {
         return /* @__PURE__ */ jsxDEV(Sequence, { from: frameForAudio, children: /* @__PURE__ */ jsxDEV(Audio, { src: "/success.mp3" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 261,
+          lineNumber: 272,
           columnNumber: 25
         }) }, `success-${i}`, false, {
           fileName: "<stdin>",
-          lineNumber: 260,
+          lineNumber: 271,
           columnNumber: 22
         });
       }
@@ -371,16 +386,16 @@ const ReplayComposition = ({ replayData }) => {
     }),
     isGameOver && /* @__PURE__ */ jsxDEV(Sequence, { from: gameEndFrame - 1, children: /* @__PURE__ */ jsxDEV(Audio, { src: "/fail.mp3" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 270,
+      lineNumber: 281,
       columnNumber: 21
     }) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 269,
+      lineNumber: 280,
       columnNumber: 17
     })
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 230,
+    lineNumber: 241,
     columnNumber: 9
   });
 };
