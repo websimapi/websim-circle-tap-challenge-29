@@ -15,75 +15,77 @@ const Visualizer = ({ audioData, radius, lineWidth, color, viewBoxSize }) => {
   if (pulseAmount <= 0.1) {
     return null;
   }
-  const pulseColor = color.replace(")", `, ${pulseAmount * 0.3})`).replace("hsl", "hsla");
+  const rawColor = color || "hsl(120, 100%, 60%)";
+  const pulseColor = rawColor.replace(")", `, ${pulseAmount * 0.3})`).replace("hsl", "hsla");
+  const transparentColor = rawColor.replace(")", ", 0)").replace("hsl", "hsla");
   const outerRadius = radius + lineWidth / 2;
   const maxOuterPulse = lineWidth * 0.8;
   const pulseOuterRadius = outerRadius + pulseAmount * maxOuterPulse;
   const innerRadius = radius - lineWidth / 2;
   const maxInnerPulse = innerRadius * 0.7;
   const pulseInnerRadius = innerRadius - pulseAmount * maxInnerPulse;
-  return /* @__PURE__ */ jsxDEV("svg", { viewBox: `-${viewBoxSize / 2} -${viewBoxSize / 2} ${viewBoxSize} ${viewBoxSize}`, style: { position: "absolute", width: "100%", height: "100%" }, children: [
+  return /* @__PURE__ */ jsxDEV("svg", { viewBox: `-${viewBoxSize / 2} -${viewBoxSize / 2} ${viewBoxSize} ${viewBoxSize}`, style: { position: "absolute", width: "100%", height: "100%", overflow: "visible" }, children: [
     /* @__PURE__ */ jsxDEV("defs", { children: [
-      /* @__PURE__ */ jsxDEV("radialGradient", { id: "outerPulseGradient", cx: "50%", cy: "50%", r: "50%", children: [
-        /* @__PURE__ */ jsxDEV("stop", { offset: "0%", stopColor: "transparent", stopOpacity: "0" }, void 0, false, {
-          fileName: "<stdin>",
-          lineNumber: 39,
-          columnNumber: 21
-        }),
-        /* @__PURE__ */ jsxDEV("stop", { offset: "80%", stopColor: pulseColor }, void 0, false, {
-          fileName: "<stdin>",
-          lineNumber: 40,
-          columnNumber: 21
-        }),
-        /* @__PURE__ */ jsxDEV("stop", { offset: "100%", stopColor: "transparent", stopOpacity: "0" }, void 0, false, {
+      /* @__PURE__ */ jsxDEV("radialGradient", { id: "outerPulseGradient", cx: "50%", cy: "50%", r: "50%", fx: "50%", fy: "50%", children: [
+        /* @__PURE__ */ jsxDEV("stop", { offset: `${(outerRadius / pulseOuterRadius * 100).toFixed(2)}%`, stopColor: "transparent" }, void 0, false, {
           fileName: "<stdin>",
           lineNumber: 41,
           columnNumber: 21
+        }),
+        /* @__PURE__ */ jsxDEV("stop", { offset: `${(outerRadius / pulseOuterRadius * 100 * 1.05).toFixed(2)}%`, stopColor: pulseColor }, void 0, false, {
+          fileName: "<stdin>",
+          lineNumber: 42,
+          columnNumber: 21
+        }),
+        /* @__PURE__ */ jsxDEV("stop", { offset: "100%", stopColor: transparentColor }, void 0, false, {
+          fileName: "<stdin>",
+          lineNumber: 43,
+          columnNumber: 21
         })
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 38,
-        columnNumber: 17
+        lineNumber: 40,
+        columnNumber: 18
       }),
-      /* @__PURE__ */ jsxDEV("radialGradient", { id: "innerPulseGradient", cx: "50%", cy: "50%", r: "50%", children: [
-        /* @__PURE__ */ jsxDEV("stop", { offset: "0%", stopColor: "transparent", stopOpacity: "0" }, void 0, false, {
-          fileName: "<stdin>",
-          lineNumber: 44,
-          columnNumber: 21
-        }),
-        /* @__PURE__ */ jsxDEV("stop", { offset: "50%", stopColor: pulseColor }, void 0, false, {
-          fileName: "<stdin>",
-          lineNumber: 45,
-          columnNumber: 21
-        }),
-        /* @__PURE__ */ jsxDEV("stop", { offset: "100%", stopColor: "transparent", stopOpacity: "0" }, void 0, false, {
+      /* @__PURE__ */ jsxDEV("radialGradient", { id: "innerPulseGradient", cx: "50%", cy: "50%", r: "50%", fx: "50%", fy: "50%", children: [
+        /* @__PURE__ */ jsxDEV("stop", { offset: `${(pulseInnerRadius / innerRadius * 100).toFixed(2)}%`, stopColor: transparentColor }, void 0, false, {
           fileName: "<stdin>",
           lineNumber: 46,
           columnNumber: 21
+        }),
+        /* @__PURE__ */ jsxDEV("stop", { offset: `${(pulseInnerRadius / innerRadius * 100 * 0.95).toFixed(2)}%`, stopColor: pulseColor }, void 0, false, {
+          fileName: "<stdin>",
+          lineNumber: 47,
+          columnNumber: 21
+        }),
+        /* @__PURE__ */ jsxDEV("stop", { offset: "100%", stopColor: "transparent" }, void 0, false, {
+          fileName: "<stdin>",
+          lineNumber: 48,
+          columnNumber: 21
         })
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 43,
+        lineNumber: 45,
         columnNumber: 18
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 37,
+      lineNumber: 39,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV("circle", { cx: "0", cy: "0", r: pulseOuterRadius, fill: "url(#outerPulseGradient)" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 49,
+      lineNumber: 51,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV("circle", { cx: "0", cy: "0", r: innerRadius, fill: "url(#innerPulseGradient)" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 50,
+      lineNumber: 52,
       columnNumber: 13
     })
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 36,
+    lineNumber: 38,
     columnNumber: 9
   });
 };
@@ -108,7 +110,7 @@ const GameCanvas = ({ frameData, config, audioData }) => {
       false,
       {
         fileName: "<stdin>",
-        lineNumber: 66,
+        lineNumber: 68,
         columnNumber: 13
       }
     ),
@@ -128,7 +130,7 @@ const GameCanvas = ({ frameData, config, audioData }) => {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 75,
+          lineNumber: 77,
           columnNumber: 17
         }
       ),
@@ -145,7 +147,7 @@ const GameCanvas = ({ frameData, config, audioData }) => {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 84,
+          lineNumber: 86,
           columnNumber: 21
         }
       ),
@@ -164,22 +166,22 @@ const GameCanvas = ({ frameData, config, audioData }) => {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 94,
+          lineNumber: 96,
           columnNumber: 21
         }
       ) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 93,
+        lineNumber: 95,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 73,
+      lineNumber: 75,
       columnNumber: 13
     })
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 65,
+    lineNumber: 67,
     columnNumber: 9
   });
 };
@@ -206,7 +208,7 @@ const LevelDisplay = ({ level, isVisible }) => {
     zIndex: 1
   }, children: level }, void 0, false, {
     fileName: "<stdin>",
-    lineNumber: 123,
+    lineNumber: 125,
     columnNumber: 9
   });
 };
@@ -228,38 +230,38 @@ const EndScreenOverlay = ({ score, level, user, isGameOver }) => {
     user && /* @__PURE__ */ jsxDEV("div", { style: { position: "absolute", top: "20px", left: "20px", display: "flex", alignItems: "center", gap: "10px", transform: `scale(${scaleIn})` }, children: [
       /* @__PURE__ */ jsxDEV(Img, { src: user.avatar_url, style: { width: "50px", height: "50px", borderRadius: "50%" } }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 161,
+        lineNumber: 163,
         columnNumber: 21
       }),
       /* @__PURE__ */ jsxDEV("span", { style: { fontSize: "24px", fontWeight: "bold", textShadow: "2px 2px 4px #000" }, children: user.username }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 162,
+        lineNumber: 164,
         columnNumber: 21
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 160,
+      lineNumber: 162,
       columnNumber: 18
     }),
     /* @__PURE__ */ jsxDEV("div", { style: { position: "absolute", top: "30px", right: "20px", fontSize: "24px", fontWeight: "bold", textShadow: "2px 2px 4px #000", transform: `scale(${scaleIn})`, textAlign: "right" }, children: [
       /* @__PURE__ */ jsxDEV("div", { children: finalScoreText }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 169,
+        lineNumber: 171,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("div", { children: finalLevelText }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 170,
+        lineNumber: 172,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 168,
+      lineNumber: 170,
       columnNumber: 13
     })
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 157,
+    lineNumber: 159,
     columnNumber: 9
   });
 };
@@ -270,7 +272,7 @@ const ReplayComposition = ({ replayData }) => {
   if (!replayData || !replayData.frames || replayData.frames.length < 2) {
     return /* @__PURE__ */ jsxDEV(AbsoluteFill, { style: { backgroundColor: "#1a1a2e", color: "white", justifyContent: "center", alignItems: "center" }, children: "Loading replay..." }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 182,
+      lineNumber: 184,
       columnNumber: 16
     });
   }
@@ -300,46 +302,46 @@ const ReplayComposition = ({ replayData }) => {
       score
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 218,
+      lineNumber: 220,
       columnNumber: 21
     }) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 217,
+      lineNumber: 219,
       columnNumber: 17
     }),
     /* @__PURE__ */ jsxDEV(AbsoluteFill, { style: { justifyContent: "center", alignItems: "center" }, children: [
       /* @__PURE__ */ jsxDEV(LevelDisplay, { level, isVisible: !showEndScreen || isDuringEndScreen }, `level-${level}`, false, {
         fileName: "<stdin>",
-        lineNumber: 226,
+        lineNumber: 228,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("div", { style: { width: "90%", height: "auto", aspectRatio: "1 / 1" }, children: /* @__PURE__ */ jsxDEV(GameCanvas, { frameData: currentFrameData, config, audioData }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 228,
+        lineNumber: 230,
         columnNumber: 21
       }) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 227,
+        lineNumber: 229,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 225,
+      lineNumber: 227,
       columnNumber: 13
     }),
     showEndScreen && /* @__PURE__ */ jsxDEV(EndScreenOverlay, { score, level, user: currentUser, isGameOver }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 233,
+      lineNumber: 235,
       columnNumber: 32
     }),
     /* @__PURE__ */ jsxDEV(Audio, { src: MUSIC_SRC, volume: 0.3 }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 236,
+      lineNumber: 238,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV(Audio, { src: "/start_sound.mp3", volume: 0.5 }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 237,
+      lineNumber: 239,
       columnNumber: 13
     }),
     successFrames.map((f, i) => {
@@ -347,11 +349,11 @@ const ReplayComposition = ({ replayData }) => {
       if (frameForAudio < gameEndFrame) {
         return /* @__PURE__ */ jsxDEV(Sequence, { from: frameForAudio, children: /* @__PURE__ */ jsxDEV(Audio, { src: "/success.mp3" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 245,
+          lineNumber: 247,
           columnNumber: 25
         }) }, `success-${i}`, false, {
           fileName: "<stdin>",
-          lineNumber: 244,
+          lineNumber: 246,
           columnNumber: 22
         });
       }
@@ -359,16 +361,16 @@ const ReplayComposition = ({ replayData }) => {
     }),
     isGameOver && /* @__PURE__ */ jsxDEV(Sequence, { from: gameEndFrame - 1, children: /* @__PURE__ */ jsxDEV(Audio, { src: "/fail.mp3" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 254,
+      lineNumber: 256,
       columnNumber: 21
     }) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 253,
+      lineNumber: 255,
       columnNumber: 17
     })
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 214,
+    lineNumber: 216,
     columnNumber: 9
   });
 };
