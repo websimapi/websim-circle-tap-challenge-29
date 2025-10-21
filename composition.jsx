@@ -1,6 +1,6 @@
 import { jsxDEV } from "react/jsx-dev-runtime";
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, interpolate, Audio, Img, spring, useVideoConfig, Sequence } from "remotion";
+import { AbsoluteFill, useCurrentFrame, interpolate, Audio, Img, spring, useVideoConfig, Sequence, staticFile } from "remotion";
 import { useAudioData, visualizeAudio } from "@remotion/media-utils";
 const Visualizer = ({ audioSrc, frame, fps, radius, lineWidth, color, viewBoxSize }) => {
   const audioData = useAudioData(audioSrc);
@@ -12,7 +12,6 @@ const Visualizer = ({ audioSrc, frame, fps, radius, lineWidth, color, viewBoxSiz
     frame,
     audioData,
     numberOfSamples: 256
-    // Match the analyser.fftSize / 2
   });
   if (!visualization) {
     return null;
@@ -22,7 +21,7 @@ const Visualizer = ({ audioSrc, frame, fps, radius, lineWidth, color, viewBoxSiz
     bass += visualization[i];
   }
   bass /= 5;
-  const pulseAmount = bass / 255;
+  const pulseAmount = bass;
   if (pulseAmount <= 0.1) {
     return null;
   }
@@ -35,7 +34,7 @@ const Visualizer = ({ audioSrc, frame, fps, radius, lineWidth, color, viewBoxSiz
   const pulseInnerRadius = innerRadius - pulseAmount * maxInnerPulse;
   return /* @__PURE__ */ jsxDEV("svg", { viewBox: `-${viewBoxSize / 2} -${viewBoxSize / 2} ${viewBoxSize} ${viewBoxSize}`, style: { position: "absolute", width: "100%", height: "100%" }, children: [
     /* @__PURE__ */ jsxDEV("defs", { children: [
-      /* @__PURE__ */ jsxDEV("radialGradient", { id: "outerPulseGradient", cx: "50%", cy: "50%", r: "50%", children: [
+      /* @__PURE__ */ jsxDEV("radialGradient", { id: `outerPulseGradient-${frame}`, cx: "50%", cy: "50%", r: "50%", children: [
         /* @__PURE__ */ jsxDEV("stop", { offset: "0%", stopColor: "transparent", stopOpacity: "0" }, void 0, false, {
           fileName: "<stdin>",
           lineNumber: 53,
@@ -56,7 +55,7 @@ const Visualizer = ({ audioSrc, frame, fps, radius, lineWidth, color, viewBoxSiz
         lineNumber: 52,
         columnNumber: 17
       }),
-      /* @__PURE__ */ jsxDEV("radialGradient", { id: "innerPulseGradient", cx: "50%", cy: "50%", r: "50%", children: [
+      /* @__PURE__ */ jsxDEV("radialGradient", { id: `innerPulseGradient-${frame}`, cx: "50%", cy: "50%", r: "50%", children: [
         /* @__PURE__ */ jsxDEV("stop", { offset: "0%", stopColor: "transparent", stopOpacity: "0" }, void 0, false, {
           fileName: "<stdin>",
           lineNumber: 58,
@@ -82,12 +81,12 @@ const Visualizer = ({ audioSrc, frame, fps, radius, lineWidth, color, viewBoxSiz
       lineNumber: 51,
       columnNumber: 13
     }),
-    /* @__PURE__ */ jsxDEV("circle", { cx: "0", cy: "0", r: pulseOuterRadius, fill: "url(#outerPulseGradient)" }, void 0, false, {
+    /* @__PURE__ */ jsxDEV("circle", { cx: "0", cy: "0", r: pulseOuterRadius, fill: `url(#outerPulseGradient-${frame})` }, void 0, false, {
       fileName: "<stdin>",
       lineNumber: 63,
       columnNumber: 13
     }),
-    /* @__PURE__ */ jsxDEV("circle", { cx: "0", cy: "0", r: innerRadius, fill: "url(#innerPulseGradient)" }, void 0, false, {
+    /* @__PURE__ */ jsxDEV("circle", { cx: "0", cy: "0", r: innerRadius, fill: `url(#innerPulseGradient-${frame})` }, void 0, false, {
       fileName: "<stdin>",
       lineNumber: 64,
       columnNumber: 13
@@ -279,7 +278,7 @@ const EndScreenOverlay = ({ score, level, user, isGameOver }) => {
 const ReplayComposition = ({ replayData }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const MUSIC_SRC = "/Infinite Orbit - Track 1 (Extended 2) - Sonauto.ogg";
+  const MUSIC_SRC = staticFile("/Infinite Orbit - Track 1 (Extended 2) - Sonauto.ogg");
   if (!replayData || !replayData.frames || replayData.frames.length < 2) {
     return /* @__PURE__ */ jsxDEV(AbsoluteFill, { style: { backgroundColor: "#1a1a2e", color: "white", justifyContent: "center", alignItems: "center" }, children: "Loading replay..." }, void 0, false, {
       fileName: "<stdin>",
